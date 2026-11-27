@@ -1,0 +1,31 @@
+{
+ "id": "xxe",
+ "name": "XML external entity injection",
+ "bug_class": "xxe",
+ "source_skill": "hunt-xxe",
+ "summary": "XXE templates; blind cases need the OOB listener (freeday oob).",
+ "tech_hints": [
+  "xml",
+  "soap",
+  "svg",
+  "docx"
+ ],
+ "steps": [
+  {
+   "tool": "nuclei",
+   "active": true,
+   "argv": [
+    "-u",
+    "{target}",
+    "-tags",
+    "xxe",
+    "-silent",
+    "-o",
+    "{out}"
+   ]
+  }
+ ],
+ "notes": [
+  "Blind XXE proof = an interactsh callback carrying the file content, confirmed by a human."
+ ]
+}

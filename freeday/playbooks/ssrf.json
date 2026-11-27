@@ -1,0 +1,31 @@
+{
+ "id": "ssrf",
+ "name": "Server-side request forgery",
+ "bug_class": "ssrf",
+ "source_skill": "hunt-ssrf",
+ "summary": "Template coverage for SSRF-prone parameters and endpoints.",
+ "tech_hints": [
+  "webhook",
+  "url",
+  "fetch",
+  "proxy"
+ ],
+ "steps": [
+  {
+   "tool": "nuclei",
+   "active": true,
+   "argv": [
+    "-u",
+    "{target}",
+    "-tags",
+    "ssrf",
+    "-silent",
+    "-o",
+    "{out}"
+   ]
+  }
+ ],
+ "notes": [
+  "Blind SSRF needs an out-of-band listener (interactsh-client is in the warehouse) and human confirmation — a callback alone is a lead."
+ ]
+}
